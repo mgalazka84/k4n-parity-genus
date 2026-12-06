@@ -1,6 +1,6 @@
-# Parity genus of K(4,n)
+# Parity genera of $K_{4,n}$
 
-Companion code for *A sharp rank obstruction for independently even drawings of K(4,n)*. The manuscript proves the orientable and Euler parity-genus formulas. The Python programs construct witnesses and check the algebra underlying the proof.
+Companion code for *Exact parity genera and a certifying algorithm for $K_{4,n}$*. The manuscript proves the orientable and Euler parity-genus formulas. The Python programs construct witnesses and check the algebra underlying the proof.
 
 ## Run
 
