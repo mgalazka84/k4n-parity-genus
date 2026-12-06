@@ -36,8 +36,8 @@ def pivot_minor(rows, width, target):
 
 def checked_blocks(t, b, c, u):
     q = len(t)
-    if q < 3 or any(len(block) != q for block in (b, c, u)):
-        raise ValueError("four square blocks of the same order q >= 3 are required")
+    if q < 1 or any(len(block) != q for block in (b, c, u)):
+        raise ValueError("four square blocks of the same positive order are required")
     if any(type(row) is not int or row < 0 or row >= 1 << q
            for block in (t, b, c, u) for row in block):
         raise ValueError("each row must encode q binary entries")

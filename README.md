@@ -1,6 +1,6 @@
-# Parity genera of $K_{4,n}$
+# The $\mathbb{Z}_2$-genera of $K_{4,n}$
 
-Companion code for *Exact parity genera and a certifying algorithm for $K_{4,n}$*. The manuscript proves the orientable and Euler parity-genus formulas. The Python programs construct witnesses and check the algebra underlying the proof.
+Companion code for *The $\mathbb{Z}_2$-genera of $K_{4,n}$*. The manuscript determines the orientable and Euler $\mathbb{Z}_2$-genera for every $n$ and proves an Euler-genus lower bound for $K_{m,n}$ when $n\ge m\ge5$. These programs illustrate the rank arguments and construct explicit embeddings and obstructions.
 
 ## Run
 
@@ -19,16 +19,18 @@ The first numerical example returns orientable parity genus 3 and Euler parity g
 
 ## Algebra and general host graphs
 
-- `parity_rank.obstruction_minor(T,B,C,U)` accepts the four square blocks of the matrix in the rank lemma. Bit j of each row is its column j. The function checks the two tournament identities and the constant off-diagonal entries of C, then returns row and column indices for a nonsingular minor of order q−1, where q is the order of a block. The returned indices refer to the original matrix.
+- `parity_rank.obstruction_minor(T,B,C,U)` checks the two tournament identities and the constant off-diagonal entries of C for blocks of any positive order q. Bit j of each row is column j. The returned indices identify a nonsingular (q−1)-minor of this particular input matrix.
+- `chain_rank.chain_correction(m, unit_pairs)` chooses an order of the m left vertices and a binary correction matrix of rank at most m−4. List the pairs of disjoint left pairs whose off-diagonal constant is one at a fixed right anchor. The returned row masks specify which blocks receive an all-ones matrix.
 - `subdivision.verifies_subdivision(neighbors,h,left,right,paths)` checks a supplied subdivision of `K(4,2h+3)` in an arbitrary simple undirected graph in adjacency-list format. `paths[i][j]` lists the vertices of the path from `left[i]` to `right[j]`. A valid witness implies orientable parity genus greater than h. A rejected witness leaves the host graph undecided.
 
 ## Reproducible checks
 
-The ten tests use fixed seeds where sampling is involved.
+The tests use fixed seeds where sampling is involved.
 
 - Exhaust all 512 and 65,536 bilinear forms on the even-coordinate subspaces for n=4 and n=5. Exactly 16 and 32, respectively, vanish on pairs with disjoint two-element supports. Compare them with the complete lists of diagonal-weight restrictions. Compute the rank of the disjoint-support equations for n from 4 through 12.
 - Enumerate all 3,970 binary matrices of size 6 by 6 of rank zero or one and exclude each one from the hypotheses of the block lemma. Extract and independently check minors for 288 further block matrices of orders q=3 through 20.
-- Recover the mod-two intersection form directly from a spanning tree and the cyclic orders in 52 orientable embeddings. Compare its rank to twice the genus obtained by tracing faces. Form all four proof blocks from the fundamental cycles and check the extracted minors.
+- For each n from 4 through 16 use the explicit rotations once and independently shuffle each neighbor list for three more rotation systems, using a single generator seeded with 241. On these 52 orientable rotation systems, contract a spanning tree and recover the intersection form from interleaved chord endpoints. Compare its rank to twice the genus obtained by tracing faces. Form all four proof blocks and check the extracted minors.
+- Exhaust all 32,768 assignments of binary off-diagonal constants to disjoint pairs of left pairs on five vertices. Check the prescribed entries and the rank-one upper bound for the correction. On 24 further rotation systems with m from 5 through 8 and n from m through m+2, compute the longer chain from the actual homology form and check both rank inequalities.
 - Check the explicit rotations for n from 0 through 256 and for n=1024, test genus thresholds and corrupted certificates, and check a subdivided `K(4,7)` in a larger host.
 
 The finite checks are reproducible diagnostics. The argument for all n is in the manuscript.
